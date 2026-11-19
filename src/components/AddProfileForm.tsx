@@ -1,79 +1,91 @@
 'use client';
 
+import { useSession } from 'next-auth/react'; // v5 compatible
 import { Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
 import { useForm } from 'react-hook-form';
-import swal from 'sweetalert';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { Stuff } from '@prisma/client';
-import { EditStuffSchema } from '@/lib/validationSchemas';
-import { editStuff } from '@/lib/dbActions';
+import swal from 'sweetalert';
+import { redirect } from 'next/navigation';
+import { addStuff } from '@/lib/dbActions';
+import LoadingSpinner from '@/components/LoadingSpinner';
+import { AddStuffSchema } from '@/lib/validationSchemas';
+import React from 'react';
 
-const onSubmit = async (data: Stuff) => {
+const onSubmit = async (data: { name: string; quantity: number; owner: string; condition: string }) => {
   // console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
-  await editStuff(data);
-  await swal('Success', 'Your item has been updated', 'success', {
+  await addStuff(data);
+  await swal('Success', 'Your item has been added', 'success', {
     timer: 2000,
   });
 };
 
-const EditStuffForm = ({ stuff }: { stuff: Stuff }) => {
+const AddProfileForm: React.FC = () => {
+  const { data: session, status } = useSession();
+  // console.log('AddStuffForm', status, session);
+  const currentUser = session?.user?.email || '';
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<Stuff>({
-    resolver: yupResolver(EditStuffSchema),
+  } = useForm({
+    resolver: yupResolver(AddStuffSchema),
   });
-  // console.log(stuff);
+  if (status === 'loading') {
+    return <LoadingSpinner />;
+  }
+  if (status === 'unauthenticated') {
+    redirect('/auth/signin');
+  }
 
   return (
     <Container className="py-3">
       <Row className="justify-content-center">
         <Col xs={5}>
           <Col className="text-center">
-            <h2>Edit Stuff</h2>
+            <h2>Add Stuff</h2>
           </Col>
           <Card>
             <Card.Body>
               <Form onSubmit={handleSubmit(onSubmit)}>
-                <input type="hidden" {...register('id')} value={stuff.id} />
                 <Form.Group>
                   <Form.Label>Name</Form.Label>
                   <input
                     type="text"
                     {...register('name')}
-                    defaultValue={stuff.name}
-                    required
                     className={`form-control ${errors.name ? 'is-invalid' : ''}`}
                   />
                   <div className="invalid-feedback">{errors.name?.message}</div>
+                </Form.Group>
+                <Form.Group>
+                  <Form.Label>Description</Form.Label>
+                  <input
+                    type="text"
+                    {...register('description')}
+                    className={`form-control ${errors.description ? 'is-invalid' : ''}`}
+                  />
+                  <div className="invalid-feedback">{errors.description?.message}</div>
                 </Form.Group>
                 <Form.Group>
                   <Form.Label>Quantity</Form.Label>
                   <input
                     type="number"
                     {...register('quantity')}
-                    defaultValue={stuff.quantity}
                     className={`form-control ${errors.quantity ? 'is-invalid' : ''}`}
                   />
                   <div className="invalid-feedback">{errors.quantity?.message}</div>
                 </Form.Group>
                 <Form.Group>
                   <Form.Label>Condition</Form.Label>
-                  <select
-                    {...register('condition')}
-                    className={`form-control ${errors.condition ? 'is-invalid' : ''}`}
-                    defaultValue={stuff.condition}
-                  >
-                    <option value="excellent">Excellent</option>
+                  <select {...register('condition')} className={`form-control ${errors.condition ? 'is-invalid' : ''}`}>
+                    <option value="excellent">Superior</option>
                     <option value="good">Good</option>
                     <option value="fair">Fair</option>
                     <option value="poor">Poor</option>
                   </select>
                   <div className="invalid-feedback">{errors.condition?.message}</div>
                 </Form.Group>
-                <input type="hidden" {...register('owner')} value={stuff.owner} />
+                <input type="hidden" {...register('owner')} value={currentUser} />
                 <Form.Group className="form-group">
                   <Row className="pt-3">
                     <Col>
@@ -97,4 +109,4 @@ const EditStuffForm = ({ stuff }: { stuff: Stuff }) => {
   );
 };
 
-export default EditStuffForm;
+export default AddProfileForm;

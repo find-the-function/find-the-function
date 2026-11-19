@@ -1,5 +1,5 @@
 import { loggedInProtectedPage } from '@/lib/page-protection';
-import AddProfile from '@/components/AddProfile';
+import AddProfileForm from '@/components/AddProfileForm';
 import { auth } from '@/lib/auth';
 
 const AddProf = async () => {
@@ -12,9 +12,9 @@ const AddProf = async () => {
   );
   return (
     <main>
-      <AddProfile />
+      <AddProfileForm />
     </main>
   );
 };
 
-export default AddProfile;
+export default AddProf;
