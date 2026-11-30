@@ -51,6 +51,6 @@ model EventPost {
   title         String
   description   String
   startDateTime DateTime
-  duration      Duration?
+  endDateTime   DateTime?
   location      String
 }
