@@ -38,3 +38,10 @@ model Stuff {
   condition Condition @default(good)
   owner     String
 }
+
+enum Interest {
+  Food
+  Music
+  Computers
+  Parties
+}
