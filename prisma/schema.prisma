@@ -45,3 +45,12 @@ enum Interest {
   Computers
   Parties
 }
+
+model EventPost {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  title         String
+  description   String
+  startDateTime DateTime
+  duration      Duration?
+  location      String
+}
