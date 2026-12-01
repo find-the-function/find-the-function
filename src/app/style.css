@@ -1,5 +1,10 @@
 main {
-  background: linear-gradient(to bottom, #469458, #227e8a);
+
+  background-image: url("manoa-lowercampus-hero.jpg");
+  background-size: cover;       /* Scales the image to fill the entire screen */
+  background-position: center;  /* Keeps the image centered */
+  background-repeat: no-repeat; /* Prevents the image from tiling */
+  background-color: #222222;    /* Fallback color if the image fails to load */
   min-height: 75.29vh;
   line-height: 6;
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
@@ -17,9 +22,19 @@ main {
   overflow-x: auto;
   column-gap: 20px;
 }
+
 signinbutton {
-    color:black
+    color:black;
 }
+
+h1 {
+  -webkit-text-fill-color: #227e8a;
+  -webkit-text-stroke-color: black;
+  -webkit-text-stroke: 1px;
+}
+
 h4 {
+  -webkit-text-fill-color: black;
+  -webkit-text-stroke: 0.5px;
   margin-bottom: 0;
 }
