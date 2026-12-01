@@ -4,7 +4,8 @@ main {
   background-size: cover;       /* Scales the image to fill the entire screen */
   background-position: center;  /* Keeps the image centered */
   background-repeat: no-repeat; /* Prevents the image from tiling */
-  background-color: #222222;    /* Fallback color if the image fails to load */
+  background-color: #777777;    /* Fallback color if the image fails to load */
+  background-blend-mode: multiply; /* Options: multiply, screen, overlay, color */
   min-height: 75.29vh;
   line-height: 6;
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
@@ -34,7 +35,6 @@ h1 {
 }
 
 h4 {
-  -webkit-text-fill-color: black;
-  -webkit-text-stroke: 0.5px;
+  -webkit-text-fill-color: white;
   margin-bottom: 0;
 }
