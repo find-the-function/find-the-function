@@ -8,5 +8,17 @@
     { "name": "Bicycle", "quantity": 2, "owner": "john@foo.com", "condition": "poor" },
     { "name": "Banana", "quantity": 2, "owner": "admin@foo.com", "condition": "good" },
     { "name": "Boogie Board", "quantity": 2, "owner": "admin@foo.com", "condition": "excellent" }
+  ],
+  "defaultPosts": [
+    {
+      "id": "01a22f06-cb51-7693-9220-972c73050158",
+      "title": "Demo Concert",
+      "description": "This is a demo event for testing.",
+      "startDateTime": "2052-12-31T04:30:00.000Z",
+      "endDateTime": "2052-12-31T06:30:00.000Z",
+      "location": "Orvis Auditorium",
+      "imageUrl": "/logo.png",
+      "categories": ["Music"]
+    }
   ]
 }

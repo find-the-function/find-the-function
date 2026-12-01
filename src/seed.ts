@@ -1,5 +1,5 @@
 import { prisma } from './lib/prisma';
-import { Role, Condition } from '@prisma/client';
+import { Role, Condition, Interest } from '@prisma/client';
 import { hash } from 'bcrypt';
 import * as config from '../config/settings.development.json';
 
@@ -23,7 +23,7 @@ async function main() {
   for (const data of config.defaultData) {
     const condition = data.condition as Condition || Condition.good;
     console.log(`  Adding stuff: ${JSON.stringify(data)}`);
-     
+
     await prisma.stuff.upsert({
       where: { id: config.defaultData.indexOf(data) + 1 },
       update: {},
@@ -34,6 +34,29 @@ async function main() {
         condition,
       },
     });
+  }
+  for (const post of config.defaultPosts) {
+    const authorId = (await prisma.user.findUnique({
+      where: { email: config.defaultAccounts[0].email}
+    }))?.id;
+    const categories = post.categories as Interest[] ?? ["Other"];
+    console.log(`Adding post: ${post.title}`);
+
+    await prisma.eventPost.upsert({
+      where: { id: post.id },
+      update: {},
+      create: {
+        id: post.id,
+        title: post.title,
+        description: post.description,
+        startDateTime: post.startDateTime,
+        endDateTime: post.endDateTime,
+        location: post.location,
+        imageUrl: post.imageUrl,
+        categories,
+        author: { connect: { id: authorId }},
+      },
+    })
   }
 }
 main()

@@ -18,10 +18,11 @@ enum Role {
 }
 
 model User {
-  id       Int    @id @default(autoincrement())
-  email    String @unique
+  id       Int         @id @default(autoincrement())
+  email    String      @unique
   password String
-  role     Role   @default(USER)
+  role     Role        @default(USER)
+  posts    EventPost[]
 }
 
 enum Condition {
@@ -37,4 +38,25 @@ model Stuff {
   quantity  Int
   condition Condition @default(good)
   owner     String
+}
+
+enum Interest {
+  Food
+  Music
+  Computers
+  Parties
+  Other
+}
+
+model EventPost {
+  id            String     @id @default(uuid(7)) @db.Uuid
+  title         String
+  description   String
+  startDateTime DateTime
+  endDateTime   DateTime?
+  location      String
+  imageUrl      String?
+  categories    Interest[]
+  author        User       @relation(fields: [authorId], references: [id])
+  authorId      Int
 }
