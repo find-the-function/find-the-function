@@ -1,38 +1,12 @@
 'use server';
 
-import { Condition, EventPost, Interest } from '@prisma/client';
+import { EventPost, Interest } from '@prisma/client';
 import { hash } from 'bcrypt';
 import { redirect } from 'next/navigation';
 import { prisma } from './prisma';
 import { revalidatePath } from 'next/dist/server/web/spec-extension/revalidate';
 import { auth } from './auth';
 import { Role } from '@prisma/client';
-
-/**
- * Adds a new stuff to the database.
- * @param stuff an object with the following properties: name, quantity, owner, condition.
- */
-export async function addStuff(stuff: { name: string; quantity: number; owner: string; condition: string }) {
-  // console.log(`addStuff data: ${JSON.stringify(stuff, null, 2)}`);
-  let condition: Condition = 'good';
-  if (stuff.condition === 'poor') {
-    condition = 'poor';
-  } else if (stuff.condition === 'excellent') {
-    condition = 'excellent';
-  } else if (stuff.condition === 'fair') {
-    condition = 'fair';
-  }
-  await prisma.stuff.create({
-    data: {
-      name: stuff.name,
-      quantity: stuff.quantity,
-      owner: stuff.owner,
-      condition,
-    },
-  });
-  // After adding, redirect to the list page
-  redirect('/list');
-}
 
 async function verifyPostOwnerOrAdmin(postId: string) {
   const session = await auth();
