@@ -18,10 +18,11 @@ enum Role {
 }
 
 model User {
-  id       Int    @id @default(autoincrement())
-  email    String @unique
+  id       Int         @id @default(autoincrement())
+  email    String      @unique
   password String
-  role     Role   @default(USER)
+  role     Role        @default(USER)
+  posts    EventPost[]
 }
 
 enum Condition {
@@ -56,6 +57,6 @@ model EventPost {
   location      String
   imageUrl      String?
   categories    Interest[]
-  user          User?      @relation(fields: [userId], references: [id])
-  userId        Int?
+  author        User       @relation(fields: [authorId], references: [id])
+  authorId      Int
 }
