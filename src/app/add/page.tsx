@@ -1,8 +1,8 @@
 import { loggedInProtectedPage } from '@/lib/page-protection';
-import AddStuffForm from '@/components/AddStuffForm';
+import AddEventForm from '@/components/AddEventForm';
 import { auth } from '@/lib/auth';
 
-const AddStuff = async () => {
+const AddEvent = async () => {
   // Protect the page, only logged-in users can access it.
   const session = await auth();
   loggedInProtectedPage(
@@ -12,9 +12,9 @@ const AddStuff = async () => {
   );
   return (
     <main>
-      <AddStuffForm />
+      <AddEventForm />
     </main>
   );
 };
 
-export default AddStuff;
+export default AddEvent;
