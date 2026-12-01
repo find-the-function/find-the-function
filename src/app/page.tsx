@@ -8,7 +8,7 @@ const Home = () => (
       <div className="text-center">
         <h1 style={{ fontFamily: 'Agency FB', fontSize: '7rem' }} className="py-5"><strong>Welcome!</strong></h1>
         <h4 className="pb-5" style={{ fontSize: '2rem' }}>
-          Find the Function helps you find UH events that might be relevant to you.
+          Find the Function helps you connect with others who have the same interests!
         </h4>
         <h4 className="pb-0" style={{ fontSize: '2rem' }}>Please sign in to get started:</h4>
         <Button href="/auth/signin" className="align-middle text-center py-2"><h4>Sign In</h4></Button>
