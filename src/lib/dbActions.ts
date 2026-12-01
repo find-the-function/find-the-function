@@ -1,6 +1,6 @@
 'use server';
 
-import { Condition, EventPost, Stuff } from '@prisma/client';
+import { Condition, EventPost, Interest, Stuff } from '@prisma/client';
 import { hash } from 'bcrypt';
 import { redirect } from 'next/navigation';
 import { prisma } from './prisma';
@@ -67,8 +67,21 @@ export async function deleteStuff(id: number) {
  * Creates a new post.
  * @param post the post to add to the database.
  */
-export async function addPost(post: EventPost) {
+export async function addPost(
+  post: Omit<EventPost, 'id' | 'categories'> & { categories: string[] },
+) {
+  const validCategories = [...new Set(post.categories)].filter((category): category is Interest =>
+    Object.values(Interest).includes(category as Interest),
+  );
 
+  await prisma.eventPost.create({
+    data: {
+      ...post,
+      categories: validCategories, //overrides categories defined in post
+    },
+  });
+  // After adding, redirect to the list page
+  redirect('/list');
 }
 
 /**
