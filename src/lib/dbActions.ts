@@ -65,7 +65,7 @@ export async function deleteStuff(id: number) {
 
 /**
  * Creates a new post.
- * @param post the post to add to the database.
+ * @param post the post to add to the database. Ensure the user's id, not email is passed for authorId.
  */
 export async function addPost(
   post: Omit<EventPost, 'id' | 'categories'> & { categories: string[] },
@@ -83,7 +83,6 @@ export async function addPost(
     data: {
       ...post,
       categories: validCategories, //overrides categories defined in post
-      //todo: check whether the passed id is applied properly; may need to connect
     },
   });
   // After adding, redirect to the list page
