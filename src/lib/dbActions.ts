@@ -87,10 +87,11 @@ export async function addPost(
   const validCategories = [...new Set(post.categories)].filter((category): category is Interest =>
     Object.values(Interest).includes(category as Interest),
   );
-
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { authorEmail, ...dbPost } = post;
   await prisma.eventPost.create({
     data: {
-      ...post,
+      ...dbPost,
       authorId,
       categories: validCategories, //overrides categories defined in post
     },

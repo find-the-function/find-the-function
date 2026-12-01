@@ -8,14 +8,11 @@ import swal from 'sweetalert';
 import { redirect } from 'next/navigation';
 import { addPost } from '@/lib/dbActions';
 import LoadingSpinner from '@/components/LoadingSpinner';
-import { AddPostSchema } from '@/lib/validationSchemas';
+import { AddPostFormData, AddPostSchema } from '@/lib/validationSchemas';
+import { Interest } from '@prisma/client';
 import React from 'react';
 
-const onSubmit = async (data: {
-  title: string;
-  description: string;
-  authorEmail: string;
-}) => {
+const onSubmit = async (data: AddPostFormData) => {
   // console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
   await addPost(data);
   await swal('Success', 'Your item has been added', 'success', {
@@ -31,10 +28,23 @@ const AddPostForm: React.FC = () => {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm({
+    defaultValues: {
+      categories: [],
+      endDateTime: null,
+      imageUrl: null,
+      authorEmail: currentUser,
+    },
     resolver: yupResolver(AddPostSchema),
   });
+  React.useEffect(() => {
+    if (currentUser) {
+      setValue('authorEmail', currentUser);
+    }
+  }, [currentUser, setValue]);
+
   if (status === 'loading') {
     return <LoadingSpinner />;
   }
@@ -45,7 +55,7 @@ const AddPostForm: React.FC = () => {
   return (
     <Container className="py-3">
       <Row className="justify-content-center">
-        <Col xs={5}>
+        <Col xs={8}>
           <Col className="text-center">
             <h2>Post a New Event</h2>
           </Col>
@@ -63,26 +73,66 @@ const AddPostForm: React.FC = () => {
                 </Form.Group>
                 <Form.Group>
                   <Form.Label>Description</Form.Label>
-                  <input
-                    type="number"
+                  <textarea
                     {...register('description')}
                     className={`form-control ${errors.description ? 'is-invalid' : ''}`}
+                    rows={4}
                   />
                   <div className="invalid-feedback">{errors.description?.message}</div>
                 </Form.Group>
                 <Form.Group>
-                  <Form.Label>Condition</Form.Label>
-                  <select {...register('categories')} className={`form-control ${errors.categories ? 'is-invalid' : ''}`}>
-                    <option value="Food">Food</option>
-                    <option value="Music">Music</option>
-                    <option value="Computers">Computers</option>
-                    <option value="Parties">Parties</option>
-                    <option value="Other">Other</option>
+                  <Form.Label>Start Date and Time</Form.Label>
+                  <input
+                    type="datetime-local"
+                    {...register('startDateTime')}
+                    className={`form-control ${errors.startDateTime ? 'is-invalid' : ''}`}
+                  />
+                  <div className="invalid-feedback">{errors.startDateTime?.message}</div>
+                </Form.Group>
+                <Form.Group>
+                  <Form.Label>End Date and Time (optional)</Form.Label>
+                  <input
+                    type="datetime-local"
+                    {...register('endDateTime')}
+                    className={`form-control ${errors.endDateTime ? 'is-invalid' : ''}`}
+                  />
+                  <div className="invalid-feedback">{errors.endDateTime?.message}</div>
+                </Form.Group>
+                <Form.Group>
+                  <Form.Label>Location</Form.Label>
+                  <input
+                    type="text"
+                    {...register('location')}
+                    className={`form-control ${errors.location ? 'is-invalid' : ''}`}
+                  />
+                  <div className="invalid-feedback">{errors.location?.message}</div>
+                </Form.Group>
+                <Form.Group>
+                  <Form.Label>Image URL (optional)</Form.Label>
+                  <input
+                    type="url"
+                    {...register('imageUrl')}
+                    className={`form-control ${errors.imageUrl ? 'is-invalid' : ''}`}
+                  />
+                  <div className="invalid-feedback">{errors.imageUrl?.message}</div>
+                </Form.Group>
+                <Form.Group>
+                  <Form.Label>Categories</Form.Label>
+                  <select
+                    multiple
+                    {...register('categories')}
+                    className={`form-control ${errors.categories ? 'is-invalid' : ''}`}
+                  >
+                    {Object.values(Interest).map((category) => (
+                      <option key={category} value={category}>
+                        {category}
+                      </option>
+                    ))}
                   </select>
                   <div className="invalid-feedback">{errors.categories?.message}</div>
                 </Form.Group>
                 {/* todo: fetch user email on server side so it can't be tampered with */}
-                <input type="hidden" {...register('authorEmail')} value={currentUser} />
+                <input type="hidden" {...register('authorEmail')} />
                 <Form.Group className="form-group">
                   <Row className="pt-3">
                     <Col>
