@@ -9,13 +9,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx prisma/seed.ts",
+    "seed": "tsx src/seed.ts",
     "playwright": "playwright test"
   },
   "packageManager": "pnpm@12.23.0",
-  "engines": {
-    "node": "^26.0.0"
-  },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
     "@prisma/adapter-pg": "^7.10.1",
@@ -49,5 +46,11 @@
     "prisma": "^7.10.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "bcrypt@6.0.0": true,
+    "esbuild@0.28.2": true,
+    "prisma@7.10.1": true
   }
 }
