@@ -83,6 +83,7 @@ export async function addPost(
     data: {
       ...post,
       categories: validCategories, //overrides categories defined in post
+      //todo: check whether the passed id is applied properly; may need to connect
     },
   });
   // After adding, redirect to the list page
