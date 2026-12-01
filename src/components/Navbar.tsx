@@ -1,16 +1,17 @@
 'use client';
 
 import { useSession } from 'next-auth/react'; // v5 compatible
-// import { usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Container, Image, Nav, Navbar, NavDropdown } from 'react-bootstrap';
 import { BoxArrowRight, Briefcase, Lock, PersonFill, PersonPlusFill } from 'react-bootstrap-icons';
 import Link from 'next/link';
 import React from 'react';
 import './search.css';
 
+
 const NavBar: React.FC = () => {
   const { data: session, status } = useSession();
-  // const pathName = usePathname();
+   const pathName = usePathname();
   if (status === 'loading') return null;
   const currentUser = session?.user?.email;
   //todo: add admin link if user is admin
@@ -23,7 +24,7 @@ const NavBar: React.FC = () => {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="rounded-button">
-          {currentUser && (
+          {currentUser && pathName === "/home" && (
               <>
                 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"></link>
                   <div className="row justify-content-center">
