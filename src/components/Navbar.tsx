@@ -1,7 +1,7 @@
 'use client';
 
 import { useSession } from 'next-auth/react'; // v5 compatible
-// import { usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Container, Image, Nav, Navbar, NavDropdown } from 'react-bootstrap';
 import { BoxArrowRight, Briefcase, Lock, PersonFill, PersonPlusFill } from 'react-bootstrap-icons';
 import Link from 'next/link';
@@ -9,7 +9,7 @@ import React from 'react';
 
 const NavBar: React.FC = () => {
   const { data: session, status } = useSession();
-  // const pathName = usePathname();
+  const pathName = usePathname();
   if (status === 'loading') return null;
   const currentUser = session?.user?.email;
   const role = session?.user?.role;
@@ -19,6 +19,7 @@ const NavBar: React.FC = () => {
         <Navbar.Brand as={Link} href="/">
           <Image src="/logo.png" alt="Find the Function" height={80} />
         </Navbar.Brand>
+        <Nav.Link as={Link} href="/add" active={pathName === '/add'}>New Post</Nav.Link>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="rounded-button">
           <Nav className="ms-auto">
