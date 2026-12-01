@@ -12,7 +12,6 @@ const NavBar: React.FC = () => {
   // const pathName = usePathname();
   if (status === 'loading') return null;
   const currentUser = session?.user?.email;
-  //todo: add admin link if user is admin
   const role = session?.user?.role;
   return (
     <Navbar bg="light" expand="lg">
