@@ -70,6 +70,11 @@ export async function deleteStuff(id: number) {
 export async function addPost(
   post: Omit<EventPost, 'id' | 'categories'> & { categories: string[] },
 ) {
+  /*
+  category validation: remove duplicates, then filter for categories that are in Interests
+  return type of the function passed to filter is a type predicate:
+  <https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates>
+   */
   const validCategories = [...new Set(post.categories)].filter((category): category is Interest =>
     Object.values(Interest).includes(category as Interest),
   );
