@@ -42,7 +42,7 @@ const AddPostForm: React.FC = () => {
   const onSubmit = async (data: AddPostFormData) => {
   // console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
   await addPost(data);
-  await swal('Success', 'Your item has been added', 'success', {
+  await swal('Success', 'Your event has been successfully posted!', 'success', {
     timer: 2000,
   });
   router.push('/home');
