@@ -43,6 +43,15 @@ export default function EventCard({ events }: EventCardProps) {
                 dateStyle: 'medium',
                 timeStyle: 'short',
               })}
+              {event.endDateTime && (
+                <>
+                 {' - '}
+                 {new Date(event.endDateTime).toLocaleString([], {
+                   dateStyle: 'medium',
+                   timeStyle: 'short',
+                 })}
+                </>
+              )}
             </Card.Subtitle>
             <Card.Text>{event.description}</Card.Text>
             {event.categories && event.categories.length > 0 && (

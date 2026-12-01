@@ -5,23 +5,17 @@ import { Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import swal from 'sweetalert';
-import { redirect } from 'next/navigation';
+import { redirect, useRouter } from 'next/navigation';
 import { addPost } from '@/lib/dbActions';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import { AddPostFormData, AddPostSchema } from '@/lib/validationSchemas';
 import { Interest } from '@prisma/client';
 import React from 'react';
 
-const onSubmit = async (data: AddPostFormData) => {
-  // console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
-  await addPost(data);
-  await swal('Success', 'Your item has been added', 'success', {
-    timer: 2000,
-  });
-};
 
 const AddPostForm: React.FC = () => {
   const { data: session, status } = useSession();
+  const router = useRouter();
   // console.log('AddStuffForm', status, session);
   const currentUser = session?.user?.email || '';
   const {
@@ -44,6 +38,16 @@ const AddPostForm: React.FC = () => {
       setValue('authorEmail', currentUser);
     }
   }, [currentUser, setValue]);
+
+  const onSubmit = async (data: AddPostFormData) => {
+  // console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
+  await addPost(data);
+  await swal('Success', 'Your item has been added', 'success', {
+    timer: 2000,
+  });
+  router.push('/home');
+  router.refresh(); // Refresh the page to show the new post
+};
 
   if (status === 'loading') {
     return <LoadingSpinner />;

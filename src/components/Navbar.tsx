@@ -18,10 +18,13 @@ const NavBar: React.FC = () => {
   return (
     <Navbar bg="light" expand="lg">
       <Container>
-        <Navbar.Brand as={Link} href="/">
+        <Navbar.Brand as={Link} href="/home" className="d-flex align-items-center">
           <Image src="/logo.png" alt="Find the Function" height={80} />
         </Navbar.Brand>
+        <div className="d-flex gap-3">
         <Nav.Link as={Link} href="/add" active={pathName === '/add'}>New Post</Nav.Link>
+        <Nav.Link as={Link} href="/list" active={pathName === '/list'}>My Events</Nav.Link>
+        </div>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="rounded-button">
           {currentUser && pathName === "/home" && (

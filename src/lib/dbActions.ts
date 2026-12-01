@@ -1,9 +1,12 @@
 'use server';
 
-import { Condition, EventPost, Interest, Stuff } from '@prisma/client';
+import { Condition, EventPost, Interest } from '@prisma/client';
 import { hash } from 'bcrypt';
 import { redirect } from 'next/navigation';
 import { prisma } from './prisma';
+import { revalidatePath } from 'next/dist/server/web/spec-extension/revalidate';
+import { auth } from './auth';
+import { Role } from '@prisma/client';
 
 /**
  * Adds a new stuff to the database.
@@ -31,36 +34,66 @@ export async function addStuff(stuff: { name: string; quantity: number; owner: s
   redirect('/list');
 }
 
-/**
- * Edits an existing stuff in the database.
- * @param stuff an object with the following properties: id, name, quantity, owner, condition.
- */
-export async function editStuff(stuff: Stuff) {
-  // console.log(`editStuff data: ${JSON.stringify(stuff, null, 2)}`);
-  await prisma.stuff.update({
-    where: { id: stuff.id },
-    data: {
-      name: stuff.name,
-      quantity: stuff.quantity,
-      owner: stuff.owner,
-      condition: stuff.condition,
-    },
-  });
-  // After updating, redirect to the list page
-  redirect('/list');
+async function verifyPostOwnerOrAdmin(postId: string) {
+  const session = await auth();
+  if (!session?.user?.email) {
+    throw new Error('Unauthorized: You must be signed in.');
+  }
+
+  const [currentUser, post] = await Promise.all([
+    prisma.user.findUnique({ where: { email: session.user.email } }),
+    prisma.eventPost.findUnique({
+      where: { id: postId },
+      include: { author: true },
+    }),
+  ]);
+
+  if (!post || !currentUser) {
+    throw new Error('Post or user not found.');
+  }
+
+  const isOwner = post.author.email === currentUser.email;
+  const isAdmin = currentUser.role === Role.ADMIN;
+
+  if (!isOwner && !isAdmin) {
+    throw new Error('Forbidden: You do not have permission to modify this event.');
+  }
 }
 
-/**
- * Deletes an existing stuff from the database.
- * @param id the id of the stuff to delete.
- */
-export async function deleteStuff(id: number) {
-  // console.log(`deleteStuff id: ${id}`);
-  await prisma.stuff.delete({
+export async function editPost(post: {
+  id: string;
+  title: string;
+  description: string;
+  startDateTime: Date | string;
+  endDateTime?: Date | string | null;
+  location: string;
+  imageUrl?: string | null;
+  categories: Interest[];
+}) {
+  await prisma.eventPost.update({
+    where: { id: post.id },
+    data: {
+      title: post.title,
+      description: post.description,
+      startDateTime: new Date(post.startDateTime),
+      endDateTime: post.endDateTime ? new Date(post.endDateTime) : null,
+      location: post.location,
+      imageUrl: post.imageUrl || null,
+      categories: post.categories,
+    },
+  });
+  revalidatePath('/home');
+  revalidatePath('/list');
+}
+
+export async function deletePost(id: string) {
+  await verifyPostOwnerOrAdmin(id);
+
+  await prisma.eventPost.delete({
     where: { id },
   });
-  // After deleting, redirect to the list page
-  redirect('/list');
+  revalidatePath('/home');
+  revalidatePath('/list');
 }
 
 /**
