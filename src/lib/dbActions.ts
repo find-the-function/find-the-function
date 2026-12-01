@@ -87,6 +87,7 @@ export async function addPost(
   const validCategories = [...new Set(post.categories)].filter((category): category is Interest =>
     Object.values(Interest).includes(category as Interest),
   );
+  // Separate out authorEmail so Prisma doesn't throw an error
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { authorEmail, ...dbPost } = post;
   await prisma.eventPost.create({
