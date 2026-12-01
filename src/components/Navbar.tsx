@@ -6,6 +6,7 @@ import { Container, Image, Nav, Navbar, NavDropdown } from 'react-bootstrap';
 import { BoxArrowRight, Briefcase, Lock, PersonFill, PersonPlusFill } from 'react-bootstrap-icons';
 import Link from 'next/link';
 import React from 'react';
+import './search.css';
 
 const NavBar: React.FC = () => {
   const { data: session, status } = useSession();
@@ -22,6 +23,17 @@ const NavBar: React.FC = () => {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="rounded-button">
+          {currentUser && (
+              <>
+                <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"></link>
+                  <div className="row justify-content-center">
+                    <div className="search-container">
+                      <input type="text" className="form-control search-input" placeholder="Search..." />
+                      <i className="fas fa-search search-icon"></i>
+                    </div>
+                  </div>
+              </>
+            )}
           <Nav className="ms-auto">
             {session ? (
               <NavDropdown id="login-dropdown" title={currentUser}>
