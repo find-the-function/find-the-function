@@ -1,7 +1,6 @@
 'use server';
 
-import { Condition } from '@prisma/client';
-import { Stuff } from '@prisma/client';
+import { Condition, EventPost, Stuff } from '@prisma/client';
 import { hash } from 'bcrypt';
 import { redirect } from 'next/navigation';
 import { prisma } from './prisma';
@@ -62,6 +61,14 @@ export async function deleteStuff(id: number) {
   });
   // After deleting, redirect to the list page
   redirect('/list');
+}
+
+/**
+ * Creates a new post.
+ * @param post the post to add to the database.
+ */
+export async function addPost(post: EventPost) {
+
 }
 
 /**
