@@ -21,6 +21,7 @@ export const AddPostSchema = {
   location: Yup.string().required(),
   imageUrl: Yup.string().optional(),
   categories: Yup.array().of(Yup.string().oneOf(Object.values(Interest))),
+  authorEmail: Yup.string().email().required(),
 }
 
 export interface mockupEvent {
