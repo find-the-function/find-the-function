@@ -65,11 +65,20 @@ export async function deleteStuff(id: number) {
 
 /**
  * Creates a new post.
- * @param post the post to add to the database.
+ * @param post the post to add to the database. Ensure the user's email is passed, rather than the id.
+ * @throws Error if the id cannot be resolved from the provided email.
  */
 export async function addPost(
-  post: Omit<EventPost, 'id' | 'categories'> & { categories: string[] },
+  post: Omit<EventPost, 'id' | 'categories' | 'authorId'> & { categories: string[], authorEmail: string },
 ) {
+  const authorId = (await prisma.user.findUnique({where: {
+    email: post.authorEmail,
+    }}))?.id;
+  if (!authorId) {
+    // shouldn't happen in regular use, since the user must be signed in to access the form.
+    // todo: more graceful error handling--alert user if this somehow happens
+    throw new Error('Could not resolve id from author email.');
+  }
   /*
   category validation: remove duplicates, then filter for categories that are in Interests
   return type of the function passed to filter is a type predicate:
@@ -78,10 +87,12 @@ export async function addPost(
   const validCategories = [...new Set(post.categories)].filter((category): category is Interest =>
     Object.values(Interest).includes(category as Interest),
   );
-
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { authorEmail, ...dbPost } = post;
   await prisma.eventPost.create({
     data: {
-      ...post,
+      ...dbPost,
+      authorId,
       categories: validCategories, //overrides categories defined in post
     },
   });
