@@ -2,7 +2,6 @@ import { Col, Container, Row, Table } from 'react-bootstrap';
 import { prisma } from '@/lib/prisma';
 import { adminProtectedPage } from '@/lib/page-protection';
 import { auth } from '@/lib/auth';
-import { mockupEvent } from '@/lib/validationSchemas';
 import Link from 'next/link';
 import NewPostButton from '@/components/NewPostButton';
 
@@ -14,43 +13,7 @@ const AdminPage = async () => {
     } | null,
   );
   const users = await prisma.user.findMany({});
-  const events: readonly mockupEvent[] = [
-    {
-      title: "Career Fair",
-      date: "November 30, 2026",
-      location: "Campus Center Ballroom",
-      postedBy: "john@foo.com",
-      eventId: "341234124",
-    },
-    {
-      title: "Career Fair",
-      date: "November 30, 2026",
-      location: "Campus Center Ballroom",
-      postedBy: "john@foo.com",
-      eventId: "3412343124",
-    },
-    {
-      title: "Career Fair",
-      date: "November 30, 2026",
-      location: "Campus Center Ballroom",
-      postedBy: "john@foo.com",
-      eventId: "34123234124",
-    },
-    {
-      title: "Career Fair",
-      date: "November 30, 2026",
-      location: "Campus Center Ballroom",
-      postedBy: "john@foo.com",
-      eventId: "341111234124",
-    },
-    {
-      title: "Career Fair",
-      date: "November 30, 2026",
-      location: "Campus Center Ballroom",
-      postedBy: "john@foo.com",
-      eventId: "3412341245323",
-    },
-  ];
+  const events = await prisma.eventPost.findMany({});
   return (
     <main>
       <Container id="list" fluid className="py-3">
@@ -69,16 +32,19 @@ const AdminPage = async () => {
                 </tr>
               </thead>
               <tbody>
-                {events.map(event => (
-                  // todo: abstract into component once event shape is set
-                  <tr key={event.eventId}>
-                    <td><Link href={`/event/${event.eventId}`}>{event.title}</Link></td>
-                    <td>{event.date}</td>
-                    <td>{event.location}</td>
-                    <td>{event.postedBy}</td>
-                    <td><Link href={`/event/edit/${event.eventId}`}>Edit</Link></td>
-                  </tr>
-                ))}
+                {events.map(event => {
+                  const author = users.find(user => user.id === event.authorId);
+
+                  return (
+                    <tr key={event.id}>
+                      <td><Link href={`/event/${event.id}`}>{event.title}</Link></td>
+                      <td>{event.startDateTime.toDateString()}</td>
+                      <td>{event.location}</td>
+                      <td>{author?.email ?? 'Unknown'}</td>
+                      <td><Link href={`/event/edit/${event.id}`}>Edit</Link></td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </Table>
           </Col>
