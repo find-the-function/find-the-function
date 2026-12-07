@@ -73,7 +73,7 @@ export default defineConfig({
 
   /* Run a local dev server before starting the tests */
   webServer: {
-    command: 'pnpm run start',
+    command: 'npm run start',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
   },
