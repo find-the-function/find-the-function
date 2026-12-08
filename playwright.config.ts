@@ -13,6 +13,8 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   globalTimeout: 60 * 60 * 1000,
+  /* Each test is given 15 seconds */
+  timeout: 15_000,
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
