@@ -18,7 +18,7 @@ const NavBar: React.FC = () => {
   return (
     <Navbar bg="light" expand="lg">
       <Container>
-        <Navbar.Brand as={Link} href="/home" className="d-flex align-items-center">
+        <Navbar.Brand as={Link} href={session ? '/home' : '/'} className="d-flex align-items-center">
           <Image src="/logo.png" alt="Find the Function" height={80} />
         </Navbar.Brand>
         <div className="d-flex gap-3">
