@@ -8,6 +8,7 @@ async function main() {
   const password = await hash('changeme', 10);
   config.defaultAccounts.forEach(async (account) => {
     const role = account.role as Role || Role.USER;
+    const interests = account.interests as Interest[];
     console.log(`  Creating user: ${account.email} with role: ${role}`);
     await prisma.user.upsert({
       where: { email: account.email },
@@ -16,6 +17,7 @@ async function main() {
         email: account.email,
         password,
         role,
+        interests,
       },
     });
     // console.log(`  Created user: ${user.email} with role: ${user.role}`);
