@@ -15,21 +15,12 @@ test('test access to admin page', async ({ getUserPage }) => {
   await expect(
     adminPage.getByRole('link', { name: 'Find the Function' })
   ).toBeVisible({ timeout: 5000 });
-  // await expect(
-  //   adminPage.getByRole('link', { name: 'Add Stuff' })
-  // ).toBeVisible({ timeout: 5000 });
-  // await expect(
-  //   adminPage.getByRole('link', { name: 'List Stuff' })
-  // ).toBeVisible({ timeout: 5000 });
-  // await expect(
-  //   adminPage.getByRole('link', { name: 'Admin' })
-  // ).toBeVisible({ timeout: 5000 });
-
-  // Test Add Stuff adminPage
-  // await adminPage.getByRole('link', { name: 'Add Stuff' }).click();
-  // await expect(
-  //   adminPage.getByRole('heading', { name: 'Add Stuff' })
-  // ).toBeVisible({ timeout: 5000 });
+  await expect(
+    adminPage.getByRole('link', { name: 'New Post' })
+  ).toBeVisible({ timeout: 5000 });
+  await expect(
+    adminPage.getByRole('link', { name: 'My Events' })
+  ).toBeVisible({ timeout: 5000 });
 
   // // Test List Stuff adminPage
   // await adminPage.getByRole('link', { name: 'List Stuff' }).click();

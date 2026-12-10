@@ -4,6 +4,7 @@ import { loggedInProtectedPage } from '@/lib/page-protection';
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/lib/auth';
 import EditPostForm from '@/components/EditPostForm';
+import NotAuthorized from '@/app/not-authorized/page';
 
 export default async function EditPostPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -14,14 +15,16 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
       user: { email: string; id: string; name: string };
     } | null,
   );
-
+  if (!session?.user.email) {
+    redirect('/auth/signin');
+  }
   const [event, currentUser] = await Promise.all([
     prisma.eventPost.findUnique({
       where: { id },
       include: { author: true },
     }),
     prisma.user.findUnique({
-      where: { email: session!.user!.email! },
+      where: { email: session.user.email },
     }),
   ]);
 
@@ -33,7 +36,8 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
   const isAdmin = currentUser?.role === Role.ADMIN;
 
   if (!isOwner && !isAdmin) {
-    redirect('/home');
+    // fine to reveal whether ID is valid because events are public
+    return <NotAuthorized message='You don&apos;t have permission  to edit this event.' />
   }
 
   return (

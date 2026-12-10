@@ -1,6 +1,6 @@
 main {
 
-  background-image: url("manoa-lowercampus-hero.jpg");
+  background-image: url("/manoa-lowercampus-hero.jpg");
   background-size: cover;       /* Scales the image to fill the entire screen */
   background-position: center;  /* Keeps the image centered */
   background-repeat: no-repeat; /* Prevents the image from tiling */
