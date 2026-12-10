@@ -1,25 +1,43 @@
 'use client';
 
 import { signIn } from 'next-auth/react'; // v5 compatible
-import { Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
-import React from 'react';
+import { Alert, Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
+import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 /** The sign-in page. */
 const SignIn = () => {
+  const [error, setError] = useState('');
+  const router = useRouter();
+
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError('');
     const target = e.target as typeof e.target & {
       email: { value: string };
       password: { value: string };
     };
     const email = target.email.value;
     const password = target.password.value;
-    await signIn('credentials', {
-      callbackUrl: '/home',
-      email,
-      password,
-    });
+    try {
+      const result = await signIn('credentials', {
+        redirect: false,
+        callbackUrl: '/home',
+        email,
+        password,
+      });
+
+      if (result?.error) {
+        setError('Invalid email or password.');
+        return;
+      }
+
+      router.push(result?.url ?? '/home');
+      router.refresh();
+    } catch {
+      setError('Unable to sign in. Please try again.');
+    }
   };
 
   return (
@@ -30,6 +48,7 @@ const SignIn = () => {
             <h1 className="text-center">Sign In</h1>
             <Card>
               <Card.Body>
+                {error && <Alert variant="danger" role="alert">{error}</Alert>}
                 <Form method="post" onSubmit={handleSubmit}>
                   <Form.Group controlId="formBasicEmail">
                     <Form.Label>Email</Form.Label>
