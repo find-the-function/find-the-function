@@ -1,6 +1,6 @@
 {
   "defaultAccounts": [
-    { "email": "admin@foo.com", "password": "changeme", "role": "ADMIN" },
+    { "email": "admin@foo.com", "password": "changeme", "role": "ADMIN", "interests": ["Music", "Parties"] },
     { "email": "john@foo.com", "password": "changeme" }
   ],
   "defaultData": [
