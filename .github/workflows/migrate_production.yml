@@ -1,0 +1,21 @@
+name: migrate_production.yml
+on:
+  push:
+    paths:
+      - prisma/migrations/**
+    branches:
+      - main
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+      - name: Install dependencies
+        run: pnpm i
+      - name: Apply all pending migrations to the production database
+        run: pnpm exec prisma migrate deploy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_PRODUCTION }}
