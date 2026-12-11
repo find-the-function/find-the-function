@@ -47,6 +47,10 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   },
+  "overrides": {
+    "cross-spawn@<7.1": "^7.1.0",
+    "effect@<3.22": "^3.22.6"
+  },
   "allowScripts": {
     "@prisma/engines@7.10.1": true,
     "bcrypt@6.0.0": true,
