@@ -1,6 +1,6 @@
   "use client";
 
-  import { useEffect, useState } from 'react'; 
+  import { useRef, useState, useTransition } from 'react'; 
   import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
   const SearchBar: React.FC = () => {
@@ -8,17 +8,27 @@
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const [query, setQuery] = useState(searchParams.get('q') ?? '');
+    const [isPending, startTransition] = useTransition();
+    const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-    useEffect(() => {
-  const t = setTimeout(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (query.trim()) params.set('q', query.trim());
-    else params.delete('q');
-    router.replace(`${pathname}?${params.toString()}`);
-  }, 100);
+    const handleChange = (value: string) => {
+      setQuery(value);
+      clearTimeout(timer.current);
 
-  return () => clearTimeout(t);
-}, [query, pathname, router, searchParams]);
+      timer.current = setTimeout(() => {
+        const params = new URLSearchParams(window.location.search);
+        const next = value.trim();
+        if (next) {
+          params.set('q', next);
+        } else {
+          params.delete('q');
+        }
+        const qs = params.toString();
+        startTransition(() => {
+          router.replace(`${pathname}${qs ? `?${qs}` : ''}`);
+        });
+      }, 300);
+    };
 
     return (
         <div className="row justify-content-center">
@@ -28,7 +38,8 @@
                     className="form-control search-input"
                     placeholder="Search posts by title..."
                     value={query}
-                    onChange={(e) => setQuery(e.target.value)}
+                    onChange={(e) => handleChange(e.target.value)}
+                    style={{ opacity: isPending ? 0.5 : 1 }}
                 />
                 <>
                 <link
