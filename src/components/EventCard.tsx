@@ -3,6 +3,7 @@
 import React from 'react';
 import { Card, Image, Badge } from 'react-bootstrap';
 import styles from './EventCard.module.css';
+import { useSearchParams } from 'next/navigation';
 
 export interface EventItem {
   id: string;
@@ -20,7 +21,9 @@ interface EventCardProps {
 }
 
 export default function EventCard({ events }: EventCardProps) {
-  if (!events || events.length === 0) {
+  const searchParams = useSearchParams();
+
+  if (!events || events.length === 0 && searchParams.get('q') === null) {
     return <p className="text-center py-4">No events added yet.</p>;
   }
 

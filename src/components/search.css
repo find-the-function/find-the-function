@@ -1,16 +1,16 @@
 .search-container {
     position: relative;
-    padding-left: 300px;
+    padding-left: 250px;
 }
 
 .search-input {
-    padding-left: 40px;
+    padding-left: 30px;
 }
 
 .search-icon {
     position: absolute;
     top: 50%;
-    left: 315px;
+    left: 260px;
     transform: translateY(-50%);
     color: #888;
 }
