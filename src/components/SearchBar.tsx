@@ -1,6 +1,6 @@
   "use client";
 
-  import { useState, useTransition, useRef } from 'react'; 
+  import { useState, useTransition, useRef } from 'react';
   import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
   const SearchBar: React.FC = () => {
@@ -31,7 +31,7 @@
     };
 
     return (
-        <div className="row justify-content-center">
+        <div className="row justify-content-center me-2">
             <div className="search-container">
                 <input
                     type="text"
