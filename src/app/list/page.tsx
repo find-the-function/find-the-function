@@ -24,7 +24,7 @@ const ListPage = async () => {
         email: ownerEmail,
       },
     },
-    orderBy: { 
+    orderBy: {
       startDateTime: 'asc'
     },
   });
@@ -43,7 +43,6 @@ const ListPage = async () => {
                   <th>Location</th>
                   <th>Start Date &amp; Time</th>
                   <th>End Date &amp; Time (optional)</th>
-                  <th>Location</th>
                   <th>Image URL (optional)</th>
                   <th>Actions</th>
                 </tr>
@@ -77,7 +76,6 @@ const ListPage = async () => {
                           <span>Not specified</span>
                         )}
                       </td>
-                      <td>{event.location}</td>
                       <td
                         style={{ maxWidth: '200px' }}
                         className="text-truncate"
