@@ -17,11 +17,21 @@ const UserHomePage = async ({
 
   const { q } = await searchParams;
   const query = q?.trim();
+  const now = new Date();
+  const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);
 
   const events = await prisma.eventPost.findMany({
-    where: query
-      ? { title: { contains: query, mode: 'insensitive' } }
-      : undefined,
+    where: {
+      AND: [
+        {
+          OR: [
+            { endDateTime: { gt: now } },
+            { endDateTime: null, startDateTime: { gte: oneHourAgo } },
+          ],
+        },
+        ...(query ? [{ title: { contains: query, mode: 'insensitive' as const } }] : []),
+      ],
+    },
     orderBy: { startDateTime: 'asc' },
   });
 
