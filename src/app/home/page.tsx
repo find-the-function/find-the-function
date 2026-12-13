@@ -29,7 +29,7 @@ const UserHomePage = async ({
             { endDateTime: null, startDateTime: { gte: oneHourAgo } },
           ],
         },
-        ...(query ? [{ title: { contains: query, mode: 'insensitive' as const } }] : []),
+        query ? { title: { contains: query, mode: 'insensitive' as const } } : {},
       ],
     },
     orderBy: { startDateTime: 'asc' },
