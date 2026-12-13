@@ -1,5 +1,6 @@
 main {
 
+  /*noinspection CssUnknownTarget*/
   background-image: url("/manoa-lowercampus-hero.jpg");
   background-size: cover;       /* Scales the image to fill the entire screen */
   background-position: center;  /* Keeps the image centered */
@@ -22,10 +23,6 @@ main {
   flex-wrap: nowrap;
   overflow-x: auto;
   column-gap: 20px;
-}
-
-signinbutton {
-    color:black;
 }
 
 h1 {

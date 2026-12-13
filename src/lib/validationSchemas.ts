@@ -24,14 +24,6 @@ export const AddPostSchema: ObjectSchema<AddPostFormData> = Yup.object({
   authorEmail: Yup.string().email().required(),
 });
 
-export interface mockupEvent {
-  title: string;
-  date: string;
-  location: string;
-  postedBy: string;
-  eventId: string;
-}
-
 export const EditPostSchema = Yup.object({
   id: Yup.string().required(),
   title: Yup.string().required('Title is required'),

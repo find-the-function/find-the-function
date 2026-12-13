@@ -1,6 +1,6 @@
   "use client";
 
-  import { useState, useTransition, useRef } from 'react';
+  import React, { useState, useTransition, useRef } from 'react';
   import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
   const SearchBar: React.FC = () => {
