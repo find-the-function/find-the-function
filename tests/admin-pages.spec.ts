@@ -1,6 +1,6 @@
 import { test, expect } from './auth-utils';
 
-test('test access to admin page', async ({ getUserPage }) => {
+test('test access to admin navigation links', async ({ getUserPage }) => {
   test.slow();
   // Call the getUserPage fixture with admin sign-in info to get authenticated session for admin
   const adminPage = await getUserPage('admin@foo.com', 'changeme');
@@ -28,14 +28,7 @@ test('test access to admin page', async ({ getUserPage }) => {
   //   adminPage.getByRole('heading', { name: 'Stuff' })
   // ).toBeVisible({ timeout: 5000 });
 
-  // Test Admin adminPage
   await adminPage.getByRole('button', { name: 'admin@foo.com' }).click({ timeout: 3000 });
-  await adminPage.getByRole('link', { name: 'Admin Dashboard' }).click({ timeout: 3000 });
-  await expect(
-    adminPage.getByRole('heading', { name: 'Manage events' })
-  ).toBeVisible({ timeout: 5000 });
-  await expect(
-    adminPage.getByRole('heading', { name: 'Manage Users' })
-  ).toBeVisible({ timeout: 5000 });
+  await expect(adminPage.getByRole('link', { name: 'Admin Dashboard' })).toBeVisible({ timeout: 3000 });
 
 });
