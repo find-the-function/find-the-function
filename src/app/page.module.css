@@ -13,7 +13,8 @@
   min-height: 100vh;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
+  /*noinspection CssUnresolvedCustomProperty*/
+  font-family: var(--font-geist-sans), sans-serif;
   background-color: var(--background);
 }
 
