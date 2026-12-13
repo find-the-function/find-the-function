@@ -22,7 +22,7 @@ const UserHomePage = async ({
     where: query
       ? { title: { contains: query, mode: 'insensitive' } }
       : undefined,
-    orderBy: { id: 'desc' },
+    orderBy: { startDateTime: 'asc' },
   });
 
   return (
