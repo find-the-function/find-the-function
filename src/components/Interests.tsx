@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { Container, Row, Col, Card, Badge, Button } from 'react-bootstrap';
+import { ArrowReturnLeft } from 'react-bootstrap-icons';
 
 const INTERESTS = [
   { name: 'Food', icon: '🍜', description: 'Restaurants, eating, and cooking' },
@@ -96,6 +97,13 @@ function Interests() {
           </Card>
         </Col>
       </Row>
+
+      <div className="return-container">
+        <Button className="return-button" href="/home">
+          <ArrowReturnLeft />
+          <span>Return to Posts</span>
+        </Button>
+      </div>
     </Container>
   );
 }

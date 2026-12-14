@@ -1,9 +1,9 @@
+import Footer from '@/components/Footer';
 import { Button, Container } from 'react-bootstrap';
-import './style.css';
 
 /** The Home page. */
 const Home = () => (
-  <main>
+  <main className="landing-main">
     <Container id="landing-page" fluid className="py-3">
       <div className="text-center">
         <h1 style={{ fontFamily: 'Agency FB', fontSize: '7rem' }} className="py-5"><strong>Welcome!</strong></h1>
