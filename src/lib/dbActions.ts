@@ -2,7 +2,6 @@
 
 import { EventPost, Interest } from '@prisma/client';
 import { hash } from 'bcrypt';
-import { redirect } from 'next/navigation';
 import { prisma } from './prisma';
 import { revalidatePath } from 'next/dist/server/web/spec-extension/revalidate';
 import { auth } from './auth';
