@@ -105,8 +105,6 @@ export async function addPost(
       categories: validCategories, //overrides categories defined in post
     },
   });
-  // After adding, redirect to the list page
-  redirect('/list');
 }
 
 /**
