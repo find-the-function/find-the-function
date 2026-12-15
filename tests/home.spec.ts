@@ -6,6 +6,6 @@ test('can access event on home page', async ({ getUserPage }) => {
 
   // Navigate to the home page and wait for post-login indicator
   await customUserPage.goto('http://localhost:3000/home');
-  await expect(customUserPage.getByText('Demo Concert', { exact: true })).toBeVisible();
+  await expect(customUserPage.getByText('Demo Concert', { exact: true })).toBeVisible({ timeout: 3000 });
   // todo: handle interests filter when implemented
 });
