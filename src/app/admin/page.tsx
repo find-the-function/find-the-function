@@ -41,7 +41,7 @@ const AdminPage = async () => {
                       <td>{event.startDateTime.toDateString()}</td>
                       <td>{event.location}</td>
                       <td>{author?.email ?? 'Unknown'}</td>
-                      <td><Link href={`/event/edit/${event.id}`}>Edit</Link></td>
+                      <td><Link href={`/edit/${event.id}`}>Edit</Link></td>
                     </tr>
                   );
                 })}
