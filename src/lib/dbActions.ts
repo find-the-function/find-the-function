@@ -83,7 +83,8 @@ export async function addPost(
     }}))?.id;
   if (!authorId) {
     // shouldn't happen in regular use, since the user must be signed in to access the form.
-    // todo: more graceful error handling--alert user if this somehow happens
+    // can happen if client manually modifies authorEmail to non-existent user, such as through inspect element.
+    // todo: verify email matches signed-in user to prevent posting on another user's behalf.
     throw new Error('Could not resolve id from author email.');
   }
   /*
