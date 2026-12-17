@@ -8,6 +8,7 @@ const INTERESTS = [
   { name: 'Music', icon: '🎵', description: 'Concerts, open mics, and jam sessions' },
   { name: 'Computers', icon: '💻', description: 'Technology, coding, and gaming' },
   { name: 'Parties', icon: '🎉', description: 'Mixers, bonfires, and nights out' },
+  { name: 'Other', icon: '?', description: 'Miscellaneous events' },
 ];
 
 interface InterestsProps {
@@ -38,7 +39,7 @@ function Interests({ updateInterests, initialInterests }: InterestsProps) {
         {INTERESTS.map(({ name, icon, description }) => {
           const active = selected.includes(name);
           return (
-            <Col xs={12} sm={6} lg={3} key={name}>
+            <Col xs={12} sm={6} lg={2} key={name}>
               <Card
                 role="button"
                 onClick={() => toggle(name)}

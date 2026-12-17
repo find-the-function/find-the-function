@@ -18,6 +18,8 @@ async function updateInterests(interests: Interest[]) {
     where: { id: Number(session.user.id) },
     data: { interests },
   });
+
+  redirect('/home');
 }
 
 const InterestsPage = async () => {
