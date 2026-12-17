@@ -3,12 +3,6 @@
     { "email": "admin@foo.com", "password": "changeme", "role": "ADMIN", "interests": ["Music", "Parties"] },
     { "email": "john@foo.com", "password": "changeme" }
   ],
-  "defaultData": [
-    { "name": "Basket", "quantity": 3, "owner": "john@foo.com", "condition": "excellent" },
-    { "name": "Bicycle", "quantity": 2, "owner": "john@foo.com", "condition": "poor" },
-    { "name": "Banana", "quantity": 2, "owner": "admin@foo.com", "condition": "good" },
-    { "name": "Boogie Board", "quantity": 2, "owner": "admin@foo.com", "condition": "excellent" }
-  ],
   "defaultPosts": [
     {
       "id": "01a22f06-cb51-7693-9220-972c73050158",

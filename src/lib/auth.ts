@@ -53,13 +53,13 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
         ...session,
         user: {
           ...session.user,
-          role: (token as { role?: string }).role,
+          id: token.sub,
+          role: token.role as string,
         },
       };
     },
     jwt({ token, user }) {
-      // user is type: { id?: string; email?: string; name?: string; role?: string }
-      if (user && typeof (user as { role?: string }).role === 'string') {
+      if (user) {
         token.role = (user as { role?: string }).role;
       }
       return token;

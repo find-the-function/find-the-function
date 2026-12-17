@@ -15,14 +15,6 @@ model User {
   posts     EventPost[]
 }
 
-model Stuff {
-  id        Int       @id @default(autoincrement())
-  name      String
-  quantity  Int
-  condition Condition @default(good)
-  owner     String
-}
-
 model EventPost {
   id            String     @id @default(uuid(7)) @db.Uuid
   title         String
@@ -39,13 +31,6 @@ model EventPost {
 enum Role {
   USER
   ADMIN
-}
-
-enum Condition {
-  excellent
-  good
-  fair
-  poor
 }
 
 enum Interest {

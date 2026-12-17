@@ -25,6 +25,7 @@ const NavBar: React.FC = () => {
         <div className="d-flex gap-3">
         <Nav.Link as={Link} href="/add" active={pathName === '/add'}>New Post</Nav.Link>
         <Nav.Link as={Link} href="/list" active={pathName === '/list'}>My Events</Nav.Link>
+        <Nav.Link as={Link} href="/interests" active={pathName === '/interests'}>Update Interests</Nav.Link>
         </div>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="rounded-button">

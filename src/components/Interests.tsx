@@ -1,7 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { Container, Row, Col, Card, Badge, Button } from 'react-bootstrap';
-import { ArrowReturnLeft } from 'react-bootstrap-icons';
+import { Interest } from '@prisma/client';
 
 const INTERESTS = [
   { name: 'Food', icon: '🍜', description: 'Restaurants, eating, and cooking' },
@@ -10,13 +10,22 @@ const INTERESTS = [
   { name: 'Parties', icon: '🎉', description: 'Mixers, bonfires, and nights out' },
 ];
 
-function Interests() {
-  const [selected, setSelected] = useState<string[]>([]);
+interface InterestsProps {
+  updateInterests: (interests: Interest[]) => Promise<void>;
+  initialInterests: Interest[];
+}
+
+function Interests({ updateInterests, initialInterests }: InterestsProps) {
+  const [selected, setSelected] = useState<string[]>(initialInterests.map((i) => i));
 
   const toggle = (name: string) => {
     setSelected((prev) =>
       prev.includes(name) ? prev.filter((i) => i !== name) : [...prev, name],
     );
+  };
+
+  const handleContinue = async () => {
+    await updateInterests(selected as Interest[]);
   };
 
   return (
@@ -88,7 +97,7 @@ function Interests() {
                   <Button variant="outline-secondary" onClick={() => setSelected([])}>
                     Clear all
                   </Button>
-                  <Button variant="success" size="lg">
+                  <Button variant="success" size="lg" onClick={() => handleContinue()}>
                     Continue
                   </Button>
                 </div>
