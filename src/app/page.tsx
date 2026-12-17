@@ -1,4 +1,3 @@
-import Footer from '@/components/Footer';
 import { Button, Container } from 'react-bootstrap';
 
 /** The Home page. */

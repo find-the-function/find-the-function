@@ -271,10 +271,6 @@ app/
 
     Navbar.tsx # The application navbar.
 
-    StuffItem.tsx # Row in the list stuff page.
-
-    StuffItemAdmin.tsx # Row in the admin list stuff page.
-
   lib/
 
     dbActions.ts # Functions to manipulate the Postgres database.
