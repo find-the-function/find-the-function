@@ -23,6 +23,7 @@ const NavBar: React.FC = () => {
           <Image src="/logo.png" alt="Find the Function" height={80} />
         </Navbar.Brand>
         <div className="d-flex gap-3">
+        <Nav.Link as={Link} href="/home" active={pathName === '/home'}>Find a Function</Nav.Link>
         <Nav.Link as={Link} href="/add" active={pathName === '/add'}>New Post</Nav.Link>
         <Nav.Link as={Link} href="/list" active={pathName === '/list'}>My Events</Nav.Link>
         <Nav.Link as={Link} href="/interests" active={pathName === '/interests'}>Update Interests</Nav.Link>
