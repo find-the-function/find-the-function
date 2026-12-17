@@ -11,7 +11,7 @@ const InterestsPage = async () => {
     } | null,
   );
   return (
-    <main>
+    <main className="interests-main">
       <Interests />
     </main>
   );

@@ -2,6 +2,9 @@ import { loggedInProtectedPage } from '@/lib/page-protection';
 import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import EventCard from '@/components/EventCard';
+import { Button } from 'react-bootstrap';
+import { Funnel } from 'react-bootstrap-icons';
+
 
 const UserHomePage = async ({
   searchParams,
@@ -36,11 +39,17 @@ const UserHomePage = async ({
   });
 
   return (
-    <main>
+    <main className="home-main">
       <EventCard events={events} />
       {query && events.length === 0 && (
         <p className="text-center mt-3">No events found for &quot;{query}&quot;.</p>
       )}
+      <div className="filter-container">
+        <Button className="filter-button" href="/filter">
+          <Funnel />
+          <span>Filter</span>
+        </Button>
+      </div>
     </main>
   );
 };

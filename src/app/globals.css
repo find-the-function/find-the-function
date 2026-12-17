@@ -1,3 +1,6 @@
+
+/* GENERAL WEBSITE STYLES */
+
 html,
 body {
   --bs-light-rgb: 67, 191, 170;
@@ -5,13 +8,27 @@ body {
   padding: 0;
   margin: 0;
   background-color: #48975d;
+  background-image: url("/leaves.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  color: white;
 }
-.wrapper {
+
+* {
   box-sizing: border-box;
+}
+
+.wrapper {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
+
+
+/* NAVBAR */
+
 .navbar {
   background: linear-gradient(
     to right,
@@ -24,21 +41,202 @@ body {
   padding-top: 0;
   padding-bottom: 0;
 }
+
+.navbar-brand {
+  color: white;
+}
+
 .rounded-button .dropdown-toggle {
   padding: 8px 15px;
   border-radius: 10px;
   background-color: rgba(0, 0, 0, 0.08);
   color: white;
-  font-family: 'Trebuchet MS', sans-serif
+  font-family: 'Trebuchet MS', sans-serif;
 }
+
 .rounded-button .dropdown-toggle:hover {
   background-color: rgba(0, 0, 0, 0.24);
   color: cyan;
 }
-.navbar-brand {
-  color: #ffffff;
-}
+
+
+/* FOOTER */
+
 footer {
   color: white;
-  font-family: 'Trebuchet MS', sans-serif
+  font-family: 'Trebuchet MS', sans-serif;
+}
+
+
+/* LANDING PAGE */
+
+.landing-main {
+  background-image: url("/manoa-lowercampus-hero.jpg");
+  background-size: auto 150%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #777777;
+  background-blend-mode: multiply;
+  min-height: 75.29vh;
+  line-height: 6;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  color: white;
+  animation: pan 30s ease-in-out infinite alternate;
+}
+
+.content-bubble {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.scroll-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  column-gap: 20px;
+}
+
+.signinbutton {
+  color: black;
+}
+
+.landing-main h1 {
+  -webkit-text-fill-color: #227e8a;
+  -webkit-text-stroke: 1px white;
+}
+
+.landing-main h4 {
+  -webkit-text-fill-color: white;
+  margin-bottom: 0;
+}
+
+
+/* HOME PAGE */
+
+.home-main {
+  min-height: 75.29vh;
+  line-height: 6;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  color: white;
+}
+
+.filter-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 42px;
+  height: 42px;
+  padding: 0 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width 0.3s ease;
+  background-color: #48975d;
+}
+
+.filter-button:active,
+.filter-button:active:focus {
+  background-color: #326b42 !important;
+  border-color: #326b42 !important;
+  color: white !important;
+  box-shadow: none !important;
+}
+
+.filter-button svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.filter-button span {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.filter-button:hover {
+  width: 180px;
+  background-color: #48975d;
+}
+
+.filter-button:hover span {
+  opacity: 1;
+}
+
+.filter-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1000;
+}
+
+
+/* INTERESTS PAGE */
+
+.interests-main {
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  min-height: 75.29vh;
+  color: white;
+}
+
+.return-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 42px;
+  height: 42px;
+  padding: 0 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width 0.3s ease;
+  background-color: #48975d;
+}
+
+.return-button:active,
+.return-button:active:focus {
+  background-color: #326b42 !important;
+  border-color: #326b42 !important;
+  color: white !important;
+  box-shadow: none !important;
+}
+
+.return-button svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.return-button span {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.return-button:hover {
+  width: 160px;
+  background-color: #48975d;
+}
+
+.return-button:hover span {
+  opacity: 1;
+}
+
+.return-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1000;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes pan {
+  from {
+    background-position: 10% 50%;
+  }
+  to {
+    background-position: 90% 50%;
+  }
 }
