@@ -1,21 +1,32 @@
 "use client";
 import { useState } from 'react';
 import { Container, Row, Col, Card, Badge, Button } from 'react-bootstrap';
+import { Interest } from '@prisma/client';
 
 const INTERESTS = [
   { name: 'Food', icon: '🍜', description: 'Restaurants, eating, and cooking' },
   { name: 'Music', icon: '🎵', description: 'Concerts, open mics, and jam sessions' },
   { name: 'Computers', icon: '💻', description: 'Technology, coding, and gaming' },
   { name: 'Parties', icon: '🎉', description: 'Mixers, bonfires, and nights out' },
+  { name: 'Other', icon: '?', description: 'Miscellaneous events' },
 ];
 
-function Interests() {
-  const [selected, setSelected] = useState<string[]>([]);
+interface InterestsProps {
+  updateInterests: (interests: Interest[]) => Promise<void>;
+  initialInterests: Interest[];
+}
+
+function Interests({ updateInterests, initialInterests }: InterestsProps) {
+  const [selected, setSelected] = useState<string[]>(initialInterests.map((i) => i));
 
   const toggle = (name: string) => {
     setSelected((prev) =>
       prev.includes(name) ? prev.filter((i) => i !== name) : [...prev, name],
     );
+  };
+
+  const handleContinue = async () => {
+    await updateInterests(selected as Interest[]);
   };
 
   return (
@@ -28,7 +39,7 @@ function Interests() {
         {INTERESTS.map(({ name, icon, description }) => {
           const active = selected.includes(name);
           return (
-            <Col xs={12} sm={6} lg={3} key={name}>
+            <Col xs={12} sm={6} lg={2} key={name}>
               <Card
                 role="button"
                 onClick={() => toggle(name)}
@@ -87,7 +98,7 @@ function Interests() {
                   <Button variant="outline-secondary" onClick={() => setSelected([])}>
                     Clear all
                   </Button>
-                  <Button variant="success" size="lg">
+                  <Button variant="success" size="lg" onClick={() => handleContinue()}>
                     Continue
                   </Button>
                 </div>
