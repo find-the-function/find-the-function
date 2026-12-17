@@ -31,28 +31,26 @@
     };
 
     return (
-        <div className="row justify-content-center me-2">
-            <div className="search-container">
-                <input
-                    type="text"
-                    className="form-control search-input"
-                    placeholder="Search posts by title..."
-                    value={query}
-                    onChange={(e) => handleChange(e.target.value)}
-                    style={{ opacity: isPending ? 0.5 : 1 }}
-                />
-                <>
-                <link
-                rel="stylesheet"
-                href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-                precedence="default"
-                />
-                <div className="search-icon">
-                    <i className="fas fa-search"></i>
-                </div>
-                </>
-            </div>
+      <div className="search-container mx-3">
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+          precedence="default"
+        />
+        <div className="input-group">
+          <span className="input-group-text search-icon" aria-hidden="true">
+            <i className="fas fa-search"></i>
+          </span>
+          <input
+            type="text"
+            className="form-control search-input"
+            placeholder="Search posts by title..."
+            value={query}
+            onChange={(e) => handleChange(e.target.value)}
+            style={{ opacity: isPending ? 0.5 : 1 }}
+          />
         </div>
+      </div>
     );
   }
 
