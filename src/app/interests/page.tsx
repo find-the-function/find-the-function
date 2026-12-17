@@ -26,7 +26,7 @@ const InterestsPage = async () => {
   const session = await auth();
 
   if (!session?.user?.id) {
-    redirect('/login');
+    redirect('/signin');
   }
 
   const user = await prisma.user.findUnique({
