@@ -97,13 +97,6 @@ function Interests() {
           </Card>
         </Col>
       </Row>
-
-      <div className="return-container">
-        <Button className="return-button" href="/home">
-          <ArrowReturnLeft />
-          <span>Return to Posts</span>
-        </Button>
-      </div>
     </Container>
   );
 }

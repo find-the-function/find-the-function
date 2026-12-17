@@ -35,9 +35,9 @@ const UserHomePage = async ({
         <p className="text-center mt-3">No events found for &quot;{query}&quot;.</p>
       )}
       <div className="filter-container">
-        <Button className="filter-button" href="/interests">
+        <Button className="filter-button" href="/filter">
           <Funnel />
-          <span>Filter by Category</span>
+          <span>Filter</span>
         </Button>
       </div>
     </main>
