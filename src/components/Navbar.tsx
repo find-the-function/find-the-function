@@ -22,14 +22,14 @@ const NavBar: React.FC = () => {
         <Navbar.Brand as={Link} href={session ? '/home' : '/'} className="d-flex align-items-center">
           <Image src="/logo.png" alt="Find the Function" height={80} />
         </Navbar.Brand>
-        <div className="d-flex gap-3">
-        <Nav.Link as={Link} href="/home" active={pathName === '/home'}>Find a Function</Nav.Link>
-        <Nav.Link as={Link} href="/add" active={pathName === '/add'}>New Post</Nav.Link>
-        <Nav.Link as={Link} href="/list" active={pathName === '/list'}>My Events</Nav.Link>
-        <Nav.Link as={Link} href="/interests" active={pathName === '/interests'}>Update Interests</Nav.Link>
-        </div>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="rounded-button">
+          <div className="d-flex gap-3 mb-2">
+            <Nav.Link as={Link} href="/home" active={pathName === '/home'}>Find a Function</Nav.Link>
+            <Nav.Link as={Link} href="/add" active={pathName === '/add'}>New Post</Nav.Link>
+            <Nav.Link as={Link} href="/list" active={pathName === '/list'}>My Events</Nav.Link>
+            <Nav.Link as={Link} href="/interests" active={pathName === '/interests'}>Update Interests</Nav.Link>
+          </div>
           {currentUser && pathName === "/home" && <SearchBar />}
           <Nav className="ms-auto">
             {session ? (
