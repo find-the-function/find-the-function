@@ -13,6 +13,16 @@
       "location": "Orvis Auditorium",
       "imageUrl": "/logo.png",
       "categories": ["Music"]
+    },
+    {
+      "id": "01a28d5a-3428-72fd-8601-68c7961f110a",
+      "title": "Computer Event",
+      "description": "This is an event with the computers category.",
+      "startDateTime": "2088-12-31T04:30:00.000Z",
+      "endDateTime": "2088-12-31T06:30:00.000Z",
+      "location": "ICSpace",
+      "imageUrl": "/logo.png",
+      "categories": ["Computers"]
     }
   ]
 }
