@@ -5,21 +5,24 @@ import { hash } from 'bcrypt';
 import { Interest } from '@prisma/client';
 test.describe('Test interests page', () => {
   let page: Page;
-  const interestTestUser = { email: 'interest_test@foo.com', password: 'password'}
-  test.beforeAll(async ({ getUserPage }) => {
-    const password = await hash(interestTestUser.password, 10);
+  const password = 'password';
+  let interestTestUserEmail: string;
+
+  test.beforeEach(async ({ getUserPage }, testInfo) => {
+    const userSuffix = `${testInfo.project.name}-${testInfo.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+    interestTestUserEmail = `interest_test_${userSuffix}@foo.com`;
+    const hashedPassword = await hash(password, 10);
     await prisma.user.upsert({
-      where: { email: interestTestUser.email },
+      where: { email: interestTestUserEmail },
       update: { interests: [] },
       create: {
-        email: interestTestUser.email,
-        password,
+        email: interestTestUserEmail,
+        password: hashedPassword,
         interests: [],
       }
     });
-    page = await getUserPage(interestTestUser.email, interestTestUser.password);
-  })
-  test.beforeEach(async () => {
+    page = await getUserPage(interestTestUserEmail, password);
+    await page.waitForLoadState('networkidle');
     await page.goto('http://localhost:3000/interests');
   })
   test('Test access to interests page', async () => {
@@ -31,8 +34,9 @@ test.describe('Test interests page', () => {
     await expect(page.getByRole('button', { name: 'Food ✕' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Music ✕' })).toBeVisible();
     await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/\/home$/);
     const interests = (await prisma.user.findUnique({
-      where: { email: interestTestUser.email },
+      where: { email: interestTestUserEmail },
       select: { interests: true },
     }))?.interests
     if (!interests) {
