@@ -22,8 +22,8 @@ test.describe('Test interests page', () => {
       }
     });
     page = await getUserPage(interestTestUserEmail, password);
-    await page.waitForLoadState('networkidle');
     await page.goto('http://localhost:3000/interests');
+    await expect(page.getByRole('heading', { name: 'Interests' })).toBeVisible();
   })
   test('Test access to interests page', async () => {
     await expect(page.getByRole('heading', { name: 'Interests' })).toBeVisible({ timeout: 5000 });
