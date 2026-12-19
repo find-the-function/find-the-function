@@ -1,7 +1,6 @@
 import { test, expect } from './auth-utils';
 
 test('can authenticate a specific user', async ({ getUserPage }) => {
-  test.slow();
   // Call the getUserPage fixture with user's sign-in info to get authenticated session for user
   const customUserPage = await getUserPage('john@foo.com', 'changeme');
 

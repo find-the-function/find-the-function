@@ -42,13 +42,17 @@ async function authenticateWithUI(
       await page.waitForLoadState('networkidle');
 
       // Check if we're authenticated by looking for a sign-out option or user email
-      const isAuthenticated = await Promise.race([
-        page.getByText(email).isVisible().then((visible) => visible),
-        page.getByRole('button', { name: email }).isVisible().then((visible) => visible),
-        page.getByText('Sign out').isVisible().then((visible) => visible),
-        page.getByRole('button', { name: 'Sign out' }).isVisible().then((visible) => visible),
-        new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 3000)),
-      ]);
+      const authenticationIndicators = [
+        page.getByText(email),
+        page.getByRole('button', { name: email }),
+        page.getByText('Sign out'),
+        page.getByRole('button', { name: 'Sign out' }),
+      ];
+      const isAuthenticated = await Promise.any(
+        authenticationIndicators.map((indicator) =>
+          indicator.waitFor({ state: 'visible', timeout: 3000 })
+        )
+      ).then(() => true, () => false);
 
       if (isAuthenticated) {
         console.log(`✓ Restored session for ${email}`);

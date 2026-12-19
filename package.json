@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx src/seed.ts",
-    "playwright": "playwright test"
+    "playwright": "playwright test",
+    "codegen": "playwright codegen"
   },
   "packageManager": "pnpm@12.29.0",
   "dependencies": {

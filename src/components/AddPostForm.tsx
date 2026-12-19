@@ -16,7 +16,7 @@ import React from 'react';
 const AddPostForm: React.FC = () => {
   const { data: session, status } = useSession();
   const router = useRouter();
-  // console.log('AddStuffForm', status, session);
+  // console.log('AddPostForm', status, session);
   const currentUser = session?.user?.email || '';
   const {
     register,
@@ -41,7 +41,16 @@ const AddPostForm: React.FC = () => {
 
   const onSubmit = async (data: AddPostFormData) => {
   // console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
-  await addPost(data);
+  try {
+    await addPost(data);
+  } catch (e: unknown) {
+    if (e instanceof Error) {
+      await swal("Oops!", `${e.message} Please refresh the page and try again.`, "error");
+    } else {
+      await swal("Oops!", "Something went wrong!", "error");
+    }
+    return;
+  }
   await swal('Success', 'Your event has been successfully posted!', 'success', {
     timer: 2000,
   });

@@ -2,7 +2,6 @@
 
 import { EventPost, Interest } from '@prisma/client';
 import { hash } from 'bcrypt';
-import { redirect } from 'next/navigation';
 import { prisma } from './prisma';
 import { revalidatePath } from 'next/dist/server/web/spec-extension/revalidate';
 import { auth } from './auth';
@@ -83,7 +82,8 @@ export async function addPost(
     }}))?.id;
   if (!authorId) {
     // shouldn't happen in regular use, since the user must be signed in to access the form.
-    // todo: more graceful error handling--alert user if this somehow happens
+    // can happen if client manually modifies authorEmail to non-existent user, such as through inspect element.
+    // todo: verify email matches signed-in user to prevent posting on another user's behalf.
     throw new Error('Could not resolve id from author email.');
   }
   /*
@@ -104,8 +104,6 @@ export async function addPost(
       categories: validCategories, //overrides categories defined in post
     },
   });
-  // After adding, redirect to the list page
-  redirect('/list');
 }
 
 /**
