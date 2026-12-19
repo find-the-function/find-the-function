@@ -10,6 +10,11 @@ test.describe('Test home page', async () => {
   });
   test('can access event on home page', async () => {
     await expect(customUserPage.getByText('Demo Concert', { exact: true })).toBeVisible({ timeout: 3000 });
-    // todo: handle interests filter when implemented
   });
+  test('can update filter on home page', async () => {
+    await customUserPage.getByRole('button', { name: 'Filter' }).click();
+    await customUserPage.getByRole('button', { name: 'Computers' }).click();
+    await customUserPage.getByRole('button', { name: 'Apply' }).click();
+    await expect(customUserPage.getByText('Computer Event', { exact: true })).toBeVisible({ timeout: 3000 });
+  })
 })
