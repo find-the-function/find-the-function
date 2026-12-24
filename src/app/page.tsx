@@ -5,7 +5,7 @@ const Home = () => (
   <main className="landing-main">
     <Container id="landing-page" fluid className="py-3">
       <div className="text-center">
-        <h1 style={{ fontFamily: 'Agency FB', fontSize: '7rem' }} className="py-5"><strong>Welcome!</strong></h1>
+        <h1 className="landing-title py-5"><strong>Welcome!</strong></h1>
         <h4 className="pb-5" style={{ fontSize: '2rem' }}>
           Find the Function helps you connect with others who have the same interests!
         </h4>

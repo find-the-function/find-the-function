@@ -107,6 +107,11 @@ footer {
   -webkit-text-stroke: 1px white;
 }
 
+.landing-title {
+  font-family: 'Agency FB', sans-serif;
+  font-size: clamp(3rem, 16vw, 7rem);
+}
+
 .landing-main h4 {
   -webkit-text-fill-color: white;
   margin-bottom: 0;
