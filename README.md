@@ -2,7 +2,7 @@
 
 [![ci-find-the-function](https://github.com/find-the-function/find-the-function/actions/workflows/ci.yml/badge.svg)](https://github.com/find-the-function/find-the-function/actions/workflows/ci.yml)
 
-For details, please see <https://ics-software-engineering.github.io/nextjs-application-template/>.
+For details, please see <https://find-the-function.github.io/>.
 
 ## Installation
 
@@ -43,4 +43,4 @@ For details, please see <https://ics-software-engineering.github.io/nextjs-appli
 
 The app will be available at [http://localhost:3000](http://localhost:3000).
 
-See the [template documentation](http://ics-software-engineering.github.io/nextjs-application-template/) for more details and walkthroughs.
+See the [organization's documentation](https://find-the-function.github.io/) for more details and walkthroughs.
